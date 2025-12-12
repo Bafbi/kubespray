@@ -7,3 +7,6 @@
 
 - name: Cilium apply
   include_tasks: apply.yml
+
+- name: Cilium verify resources
+  include_tasks: verify.yml

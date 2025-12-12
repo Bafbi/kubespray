@@ -1,0 +1,10 @@
+{% for policy in cilium_l2announcement_policies %}
+---
+apiVersion: "cilium.io/v2alpha1"
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: {{ policy.name }}
+  namespace: {{ policy.namespace | default('kube-system') }}
+spec:
+  {{ policy.spec | to_nice_yaml(indent=2) | indent(2) }}
+{% endfor %}

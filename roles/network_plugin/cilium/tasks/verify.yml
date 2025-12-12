@@ -1,0 +1,27 @@
+---
+- name: Verify Cilium resources
+  include_tasks: verify_crds.yml
+  loop:
+    - crd: ciliumloadbalancerippools.cilium.io
+      kind: ciliumloadbalancerippool
+      objects: "{{ cilium_loadbalancer_ip_pools | default([]) }}"
+    - crd: ciliuml2announcementpolicies.cilium.io
+      kind: ciliuml2announcementpolicy
+      objects: "{{ cilium_l2announcement_policies | default([]) }}"
+      condition: "{{ cilium_l2announcements | default(false) | bool }}"
+    - crd: ciliumbgppeeringpolicies.cilium.io
+      kind: ciliumbgppeeringpolicy
+      objects: "{{ cilium_bgp_peering_policies | default([]) }}"
+    - crd: ciliumbgpclusterconfigs.cilium.io
+      kind: ciliumbgpclusterconfig
+      objects: "{{ cilium_bgp_cluster_configs | default([]) }}"
+    - crd: ciliumbgppeerconfigs.cilium.io
+      kind: ciliumbgppeerconfig
+      objects: "{{ cilium_bgp_peer_configs | default([]) }}"
+    - crd: ciliumbgpadvertisements.cilium.io
+      kind: ciliumbgpadvertisement
+      objects: "{{ cilium_bgp_advertisements | default([]) }}"
+  when:
+    - inventory_hostname == groups['kube_control_plane'][0]
+    - item.objects | length > 0
+    - item.condition | default(true)

@@ -11,6 +11,30 @@ cilium_enable_ipv6: "{{ ipv6_stack }}"
 # Enable l2 announcement from cilium to replace Metallb Ref: https://docs.cilium.io/en/v1.14/network/l2-announcements/
 cilium_l2announcements: false
 
+# -- Configure L2 Announcement Policies
+# cilium_l2announcement_policies:
+#   - name: "announce-all-nodes"
+#     spec:
+#       nodeSelector:
+#         matchExpressions: []
+#       interfaces:
+#         - ^eth[0-9]+
+#       serviceSelector:
+#         matchLabels: {}
+#       loadBalancerIPs: true
+cilium_l2announcement_policies: []
+
+# -- Configure L2 Announcement lease settings
+cilium_l2announcements_lease: {}
+  # duration: "15s"
+  # renewDeadline: "5s"
+  # retryPeriod: "2s"
+
+# -- Configure K8s Client Rate Limit
+cilium_k8s_client_rate_limit: {}
+  # qps: 5
+  # burst: 10
+
 # Cilium agent health port
 cilium_agent_health_port: "9879"
 

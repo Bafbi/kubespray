@@ -1,0 +1,32 @@
+---
+- name: "Verify | Check if {{ item.crd }} CRD exists"
+  command: "{{ bin_dir }}/kubectl get crd {{ item.crd }}"
+  register: crd_check
+  ignore_errors: true
+  when:
+    - item.condition | default(true)
+    - item.objects | length > 0
+
+- name: "Verify | Fail if {{ item.crd }} CRD missing"
+  fail:
+    msg: "{{ item.crd }} CRD is missing but resources are defined."
+  when:
+    - item.condition | default(true)
+    - item.objects | length > 0
+    - crd_check.rc != 0
+
+- name: "Verify | Check created {{ item.kind }}"
+  command: "{{ bin_dir }}/kubectl get {{ item.kind }} -n {{ item.namespace | default('kube-system') }} -o json"
+  register: resources_check
+  when:
+    - item.condition | default(true)
+    - item.objects | length > 0
+
+- name: "Verify | Verify {{ item.kind }} count"
+  assert:
+    that:
+      - "(resources_check.stdout | from_json)['items'] | length == (item.objects | length)"
+    fail_msg: "Number of applied {{ item.kind }} does not match inventory configuration."
+  when:
+    - item.condition | default(true)
+    - item.objects | length > 0

@@ -17,6 +17,25 @@ ipv6:
 
 l2announcements:
   enabled: {{ cilium_l2announcements | to_json }}
+{% if cilium_l2announcements_lease.duration is defined %}
+  leaseDuration: {{ cilium_l2announcements_lease.duration }}
+{% endif %}
+{% if cilium_l2announcements_lease.renewDeadline is defined %}
+  leaseRenewDeadline: {{ cilium_l2announcements_lease.renewDeadline }}
+{% endif %}
+{% if cilium_l2announcements_lease.retryPeriod is defined %}
+  leaseRetryPeriod: {{ cilium_l2announcements_lease.retryPeriod }}
+{% endif %}
+
+{% if cilium_k8s_client_rate_limit.qps is defined %}
+k8sClientRateLimit:
+  qps: {{ cilium_k8s_client_rate_limit.qps }}
+  {% if cilium_k8s_client_rate_limit.burst is defined %}
+  burst: {{ cilium_k8s_client_rate_limit.burst }}
+  {% else %}
+  burst: 20
+  {% endif %}
+{% endif %}
 
 bgpControlPlane:
   enabled: {{ cilium_enable_bgp_control_plane | to_json }}

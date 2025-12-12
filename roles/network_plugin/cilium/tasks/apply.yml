@@ -60,6 +60,42 @@
     - cillium_lbippool_crd_ready is defined and cillium_lbippool_crd_ready.rc is defined and cillium_lbippool_crd_ready.rc == 0
     - cilium_loadbalancer_ip_pools is defined and (cilium_loadbalancer_ip_pools|length>0)
 
+- name: Cilium | Wait for CiliumL2AnnouncementPolicy CRD to be present
+  command: "{{ kubectl }} wait --for condition=established --timeout=60s crd/ciliuml2announcementpolicies.cilium.io"
+  register: cilium_l2announcement_crd_ready
+  retries: "{{ cilium_rolling_restart_wait_retries_count | int }}"
+  delay: "{{ cilium_rolling_restart_wait_retries_delay_seconds | int }}"
+  failed_when: false
+  when:
+    - inventory_hostname == groups['kube_control_plane'][0]
+    - cilium_l2announcement_policies is defined and (cilium_l2announcement_policies|length>0)
+
+- name: Cilium | Create CiliumL2AnnouncementPolicy manifests
+  template:
+    src: "{{ item.name }}/{{ item.file }}.j2"
+    dest: "{{ kube_config_dir }}/{{ item.name }}-{{ item.file }}"
+    mode: "0644"
+  with_items:
+    - {name: cilium, file: cilium-l2announcements-policy.yml, type: CiliumL2AnnouncementPolicy}
+  when:
+    - inventory_hostname == groups['kube_control_plane'][0]
+    - cilium_l2announcement_crd_ready is defined and cilium_l2announcement_crd_ready.rc is defined and cilium_l2announcement_crd_ready.rc == 0
+    - cilium_l2announcement_policies is defined and (cilium_l2announcement_policies|length>0)
+
+- name: Cilium | Apply CiliumL2AnnouncementPolicy from cilium_l2announcement_policies
+  kube:
+    name: "{{ item.name }}"
+    kubectl: "{{ bin_dir }}/kubectl"
+    resource: "{{ item.type }}"
+    filename: "{{ kube_config_dir }}/{{ item.name }}-{{ item.file }}"
+    state: "latest"
+  loop:
+    - {name: cilium, file: cilium-l2announcements-policy.yml, type: CiliumL2AnnouncementPolicy}
+  when:
+    - inventory_hostname == groups['kube_control_plane'][0]
+    - cillium_l2announcement_crd_ready is defined and cillium_l2announcement_crd_ready.rc is defined and cillium_l2announcement_crd_ready.rc == 0
+    - cilium_l2announcement_policies is defined and (cilium_l2announcement_policies|length>0)
+
 - name: Cilium | Wait for CiliumBGPPeeringPolicy CRD to be present
   command: "{{ kubectl }} wait --for condition=established --timeout=60s crd/ciliumbgppeeringpolicies.cilium.io"
   register: cillium_bgpppolicy_crd_ready
