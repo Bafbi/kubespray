@@ -26,7 +26,7 @@
 
 - name: Cilium | Wait for CiliumLoadBalancerIPPool CRD to be present
   command: "{{ kubectl }} wait --for condition=established --timeout=60s crd/ciliumloadbalancerippools.cilium.io"
-  register: cillium_lbippool_crd_ready
+  register: cilium_lbippool_crd_ready
   retries: "{{ cilium_rolling_restart_wait_retries_count | int }}"
   delay: "{{ cilium_rolling_restart_wait_retries_delay_seconds | int }}"
   failed_when: false
@@ -43,7 +43,7 @@
     - {name: cilium, file: cilium-loadbalancer-ip-pool.yml, type: CiliumLoadBalancerIPPool}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_lbippool_crd_ready is defined and cillium_lbippool_crd_ready.rc is defined and cillium_lbippool_crd_ready.rc == 0
+    - cilium_lbippool_crd_ready is defined and cilium_lbippool_crd_ready.rc is defined and cilium_lbippool_crd_ready.rc == 0
     - cilium_loadbalancer_ip_pools is defined and (cilium_loadbalancer_ip_pools|length>0)
 
 - name: Cilium | Apply CiliumLoadBalancerIPPool from cilium_loadbalancer_ip_pools
@@ -57,7 +57,7 @@
     - {name: cilium, file: cilium-loadbalancer-ip-pool.yml, type: CiliumLoadBalancerIPPool}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_lbippool_crd_ready is defined and cillium_lbippool_crd_ready.rc is defined and cillium_lbippool_crd_ready.rc == 0
+    - cilium_lbippool_crd_ready is defined and cilium_lbippool_crd_ready.rc is defined and cilium_lbippool_crd_ready.rc == 0
     - cilium_loadbalancer_ip_pools is defined and (cilium_loadbalancer_ip_pools|length>0)
 
 - name: Cilium | Wait for CiliumL2AnnouncementPolicy CRD to be present
@@ -93,12 +93,12 @@
     - {name: cilium, file: cilium-l2announcements-policy.yml, type: CiliumL2AnnouncementPolicy}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_l2announcement_crd_ready is defined and cillium_l2announcement_crd_ready.rc is defined and cillium_l2announcement_crd_ready.rc == 0
+    - cilium_l2announcement_crd_ready is defined and cilium_l2announcement_crd_ready.rc is defined and cilium_l2announcement_crd_ready.rc == 0
     - cilium_l2announcement_policies is defined and (cilium_l2announcement_policies|length>0)
 
 - name: Cilium | Wait for CiliumBGPPeeringPolicy CRD to be present
   command: "{{ kubectl }} wait --for condition=established --timeout=60s crd/ciliumbgppeeringpolicies.cilium.io"
-  register: cillium_bgpppolicy_crd_ready
+  register: cilium_bgpppolicy_crd_ready
   retries: "{{ cilium_rolling_restart_wait_retries_count | int }}"
   delay: "{{ cilium_rolling_restart_wait_retries_delay_seconds | int }}"
   failed_when: false
@@ -115,7 +115,7 @@
     - {name: cilium, file: cilium-bgp-peering-policy.yml, type: CiliumBGPPeeringPolicy}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_bgpppolicy_crd_ready is defined and cillium_bgpppolicy_crd_ready.rc is defined and cillium_bgpppolicy_crd_ready.rc == 0
+    - cilium_bgpppolicy_crd_ready is defined and cilium_bgpppolicy_crd_ready.rc is defined and cilium_bgpppolicy_crd_ready.rc == 0
     - cilium_bgp_peering_policies is defined and (cilium_bgp_peering_policies|length>0)
 
 - name: Cilium | Apply CiliumBGPPeeringPolicy from cilium_bgp_peering_policies
@@ -129,12 +129,12 @@
     - {name: cilium, file: cilium-bgp-peering-policy.yml, type: CiliumBGPPeeringPolicy}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_bgpppolicy_crd_ready is defined and cillium_bgpppolicy_crd_ready.rc is defined and cillium_bgpppolicy_crd_ready.rc == 0
+    - cilium_bgpppolicy_crd_ready is defined and cilium_bgpppolicy_crd_ready.rc is defined and cilium_bgpppolicy_crd_ready.rc == 0
     - cilium_bgp_peering_policies is defined and (cilium_bgp_peering_policies|length>0)
 
 - name: Cilium | Wait for CiliumBGPClusterConfig CRD to be present
   command: "{{ kubectl }} wait --for condition=established --timeout=60s crd/ciliumbgpclusterconfigs.cilium.io"
-  register: cillium_bgpcconfig_crd_ready
+  register: cilium_bgpcconfig_crd_ready
   retries: "{{ cilium_rolling_restart_wait_retries_count | int }}"
   delay: "{{ cilium_rolling_restart_wait_retries_delay_seconds | int }}"
   failed_when: false
@@ -151,7 +151,7 @@
     - {name: cilium, file: cilium-bgp-cluster-config.yml, type: CiliumBGPClusterConfig}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_bgpcconfig_crd_ready is defined and cillium_bgpcconfig_crd_ready.rc is defined and cillium_bgpcconfig_crd_ready.rc == 0
+    - cilium_bgpcconfig_crd_ready is defined and cilium_bgpcconfig_crd_ready.rc is defined and cilium_bgpcconfig_crd_ready.rc == 0
     - cilium_bgp_cluster_configs is defined and (cilium_bgp_cluster_configs|length>0)
 
 - name: Cilium | Apply CiliumBGPClusterConfig from cilium_bgp_cluster_configs
@@ -165,12 +165,12 @@
     - {name: cilium, file: cilium-bgp-cluster-config.yml, type: CiliumBGPClusterConfig}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_bgpcconfig_crd_ready is defined and cillium_bgpcconfig_crd_ready.rc is defined and cillium_bgpcconfig_crd_ready.rc == 0
+    - cilium_bgpcconfig_crd_ready is defined and cilium_bgpcconfig_crd_ready.rc is defined and cilium_bgpcconfig_crd_ready.rc == 0
     - cilium_bgp_cluster_configs is defined and (cilium_bgp_cluster_configs|length>0)
 
 - name: Cilium | Wait for CiliumBGPPeerConfig CRD to be present
   command: "{{ kubectl }} wait --for condition=established --timeout=60s crd/ciliumbgppeerconfigs.cilium.io"
-  register: cillium_bgppconfig_crd_ready
+  register: cilium_bgppconfig_crd_ready
   retries: "{{ cilium_rolling_restart_wait_retries_count | int }}"
   delay: "{{ cilium_rolling_restart_wait_retries_delay_seconds | int }}"
   failed_when: false
@@ -187,7 +187,7 @@
     - {name: cilium, file: cilium-bgp-peer-config.yml, type: CiliumBGPPeerConfig}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_bgppconfig_crd_ready is defined and cillium_bgppconfig_crd_ready.rc is defined and cillium_bgppconfig_crd_ready.rc == 0
+    - cilium_bgppconfig_crd_ready is defined and cilium_bgppconfig_crd_ready.rc is defined and cilium_bgppconfig_crd_ready.rc == 0
     - cilium_bgp_peer_configs is defined and (cilium_bgp_peer_configs|length>0)
 
 - name: Cilium | Apply CiliumBGPPeerConfig from cilium_bgp_peer_configs
@@ -201,12 +201,12 @@
     - {name: cilium, file: cilium-bgp-peer-config.yml, type: CiliumBGPPeerConfig}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_bgppconfig_crd_ready is defined and cillium_bgppconfig_crd_ready.rc is defined and cillium_bgppconfig_crd_ready.rc == 0
+    - cilium_bgppconfig_crd_ready is defined and cilium_bgppconfig_crd_ready.rc is defined and cilium_bgppconfig_crd_ready.rc == 0
     - cilium_bgp_peer_configs is defined and (cilium_bgp_peer_configs|length>0)
 
 - name: Cilium | Wait for CiliumBGPAdvertisement CRD to be present
   command: "{{ kubectl }} wait --for condition=established --timeout=60s crd/ciliumbgpadvertisements.cilium.io"
-  register: cillium_bgpadvert_crd_ready
+  register: cilium_bgpadvert_crd_ready
   retries: "{{ cilium_rolling_restart_wait_retries_count | int }}"
   delay: "{{ cilium_rolling_restart_wait_retries_delay_seconds | int }}"
   failed_when: false
@@ -223,7 +223,7 @@
     - {name: cilium, file: cilium-bgp-advertisement.yml, type: CiliumBGPAdvertisement}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_bgpadvert_crd_ready is defined and cillium_bgpadvert_crd_ready.rc is defined and cillium_bgpadvert_crd_ready.rc == 0
+    - cilium_bgpadvert_crd_ready is defined and cilium_bgpadvert_crd_ready.rc is defined and cilium_bgpadvert_crd_ready.rc == 0
     - cilium_bgp_advertisements is defined and (cilium_bgp_advertisements|length>0)
 
 - name: Cilium | Apply CiliumBGPAdvertisement from cilium_bgp_advertisements
@@ -237,7 +237,7 @@
     - {name: cilium, file: cilium-bgp-advertisement.yml, type: CiliumBGPAdvertisement}
   when:
     - inventory_hostname == groups['kube_control_plane'][0]
-    - cillium_bgpadvert_crd_ready is defined and cillium_bgpadvert_crd_ready.rc is defined and cillium_bgpadvert_crd_ready.rc == 0
+    - cilium_bgpadvert_crd_ready is defined and cilium_bgpadvert_crd_ready.rc is defined and cilium_bgpadvert_crd_ready.rc == 0
     - cilium_bgp_advertisements is defined and (cilium_bgp_advertisements|length>0)
 
 - name: Cilium | Wait for CiliumBGPNodeConfigOverride CRD to be present
